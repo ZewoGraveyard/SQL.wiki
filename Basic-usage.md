@@ -62,8 +62,12 @@ name VARCHAR(255) NOT NULL
 SQL will make sure to 
 
 ```swift
-let genre: String = try row.value("genre") // Will throw an error if genre is NULL
-let genre: String? = try row.value("genre") // Works as expected
+// Will throw an error if genre is NULL
+let genre: String = try row.value("genre")
 
-let iDontExist: String? = try row.value("something") // Will throw an error. Field is missing
+// Works as expected
+let genre: String? = try row.value("genre")
+
+// Will throw an error. Field is missing
+let iDontExist: String? = try row.value("something")
 ```
