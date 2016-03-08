@@ -48,3 +48,22 @@ for row in try connection.execute("SELECT * FROM artists") {
 ```
 
 When accessing values from a `Row`, you can either ask for a value or `Data`. When asking for a value, you need to explicitly declare the type of the value you are expecting, including if it's optional or not. This helps with the data integrity of your application, as `Row` will throw an error if it finds a null value where you've declared a non-optional type. Similarly, `Row` will throw an error if the field is not present in the result.
+
+For example, this table has a non-null field called `name`, and a nullable field called `genre`.
+
+```sql
+CREATE TABLE IF NOT EXISTS artists(
+id SERIAL PRIMARY KEY,
+genre VARCHAR(50), # Note how this field is nullable
+name VARCHAR(255) NOT NULL
+)
+```
+
+SQL will make sure to 
+
+```swift
+let genre: String = try row.value("genre") // Will throw an error if genre is NULL
+let genre: String? = try row.value("genre") // Works as expected
+
+let iDontExist: String? = try row.value("something") // Will throw an error. Field is missing
+```
