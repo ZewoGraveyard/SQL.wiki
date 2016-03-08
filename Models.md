@@ -161,9 +161,6 @@ After creating our models, we can use a more safe way of creating queries.
 ## Using models to create queries
 
 ```swift
-Artist.select
-let artist = Artist.find(1, connection: connection)
-
 Artist.selectQuery.join(Album.self, type: .Inner, leftKey: .Id, rightKey: .ArtistId)
 
 Artist.selectQuery.limit(10).offset(1)
