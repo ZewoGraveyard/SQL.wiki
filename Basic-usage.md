@@ -46,3 +46,5 @@ for row in try connection.execute("SELECT * FROM artists") {
     let data = try row.data("name")
 }
 ```
+
+When accessing values from a `Row`, you can either ask for a value or `Data`. When asking for a value, you need to explicitly declare the type of the value you are expecting, including if it's optional or not. This helps with the data integrity of your application, as `Row` will throw an error if it finds a null value where you've declared a non-optional type. Similarly, `Row` will throw an error if the field is not present in the result.
