@@ -1,5 +1,5 @@
 ## Connecting to a database
-Each library conforming to `SQL` implements its own method of connecting. In PostgreSQL it looks like this
+Each library conforming to `SQL` implements its own method of connecting. In PostgreSQL it looks like this:
 
 ```swift
 let connection = Connection(host: "localhost", databaseName: "my_database")
