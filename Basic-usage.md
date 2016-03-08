@@ -38,7 +38,7 @@ try connection.execute("SELECT * FROM artists where id = %@", parameters: 1)
 ## Getting values from results
 
 When executing queries, using the  `execute` method, you will receive a `Result` object for your specific driver.
-The `Result` object is a `CollectionType` that may or may not contain generator elements of `Row`.
+The `Result` object is a `CollectionType` that may contain generator elements of `Row`, depending on your query.
 
 ```swift
 for row in try connection.execute("SELECT * FROM artists") {
