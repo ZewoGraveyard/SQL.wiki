@@ -68,8 +68,8 @@ extension Artist: Model {
 	    return [
 	        .Name: name,
 	        .Genre: genre
-            ]
-        }
+	    ]
+	}
 }
 ```
 
