@@ -68,31 +68,8 @@ extension Artist: Model {
 	    return [
 	        .Name: name,
 	        .Genre: genre
-    ]
-    
-    // The model needs to know the value of your primary key.
-    // You can name the actual variable of your struct representing the primary key
-    // to `primaryKey`, or provide it like shown below.
-    // NOTE: You can use any type as your primary key, as long as it conforms to `SQLDataConvertible`
-    var primaryKey: Int? {
-        return id
-    }
-    
-    // Add the ability to construct the model from a row
-    init(row: Row) throws {
-        id = try row.value(Artist.field(.Id))
-        name = try row.value(Artist.field(.Name))
-        genre = try row.value(Artist.field(.Genre))
-    }
-    
-    // Define which values are allowed to be persisted.
-    // Note whether your properties are mutable.
-    var persistedValuesByField: [Field: SQLDataConvertible?] {
-        return [
-            .Name: name,
-            .Genre: genre
-        ]
-    }
+            ]
+        }
 }
 ```
 
