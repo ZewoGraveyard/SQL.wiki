@@ -150,7 +150,7 @@ Artist.selectQuery.orderBy(.Descending(.Name), .Ascending(.Id))
 When working with model queries, you use `Model.field()`, specifying your models `Field` enum to get the declared fields.
 
 ```swift
-Artist.select.filter(Artist.field(.Id) == 1 || Artist.field(.Genre) == "rock")
+Artist.selectQuery.filter(Artist.field(.Id) == 1 || Artist.field(.Genre) == "rock")
 ```
 
 ## Fetch & get models
@@ -158,9 +158,9 @@ Artist.select.filter(Artist.field(.Id) == 1 || Artist.field(.Genre) == "rock")
 Using model selects, you can call `fetch` and `first`
 
 ```swift
-let artists = try Artist.select.fetch(connection) // [Artist]
+let artists = try Artist.selectQuery.fetch(connection) // [Artist]
 
-let artist = try Artist.select.first(connection) // Artist?
+let artist = try Artist.selectQuery.first(connection) // Artist?
 
 let artist = try Artist.get(1, connection: connection) // Artist?
 ```
