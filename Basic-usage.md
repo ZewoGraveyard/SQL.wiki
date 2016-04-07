@@ -59,7 +59,6 @@ name VARCHAR(255) NOT NULL
 )
 ```
 
-SQL will make sure to 
 
 ```swift
 // Will throw an error if genre is NULL
